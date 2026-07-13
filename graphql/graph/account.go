@@ -44,6 +44,7 @@ func (resolver *accountResolver) Orders(ctx context.Context, obj *models.Account
 			CreatedAt:  order.CreatedAt,
 			TotalPrice: order.TotalPrice,
 			Products:   products,
+			Status:     order.PaymentStatus,
 		})
 	}
 

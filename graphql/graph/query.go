@@ -82,6 +82,7 @@ func (resolver *queryResolver) Product(
 			Name:        res.Name,
 			Description: res.Description,
 			Price:       res.Price,
+			AccountID:   res.AccountID,
 		}}, nil
 	}
 	skip, take := uint64(0), uint64(0)
@@ -160,6 +161,7 @@ func (resolver *queryResolver) Product(
 				Name:        product.Name,
 				Description: product.Description,
 				Price:       product.Price,
+				AccountID:   product.AccountID,
 			},
 		)
 	}

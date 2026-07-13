@@ -59,7 +59,7 @@ class RecommenderServiceServicer(recommender_pb2_grpc.RecommenderServiceServicer
             return recommender_pb2.RecommendationResponse()
 
     def GetRecommendationsBasedOnViewed(self, request, context):
-        viewed_product_ids = request.viewed_product_ids
+        viewed_product_ids = request.ids
         skip = request.skip or 0
         take = request.take or 5
 

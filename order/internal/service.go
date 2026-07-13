@@ -14,6 +14,7 @@ type Service interface {
 	PostOrder(ctx context.Context, accountID uint64, totalPrice float64, products []*models.OrderedProduct) (*models.Order, error)
 	GetOrdersForAccount(ctx context.Context, accountID uint64) ([]*models.Order, error)
 	UpdateOrderPaymentStatus(ctx context.Context, orderId uint64, status string) error
+	CancelExpiredOrders(ctx context.Context, olderThan time.Duration) (int64, error)
 	GetProducer() sarama.AsyncProducer
 }
 
@@ -32,10 +33,11 @@ func (service orderService) GetProducer() sarama.AsyncProducer {
 
 func (service orderService) PostOrder(ctx context.Context, accountID uint64, totalPrice float64, products []*models.OrderedProduct) (*models.Order, error) {
 	order := models.Order{
-		AccountID:  accountID,
-		TotalPrice: totalPrice,
-		Products:   products,
-		CreatedAt:  time.Now().UTC(),
+		AccountID:     accountID,
+		TotalPrice:    totalPrice,
+		Products:      products,
+		CreatedAt:     time.Now().UTC(),
+		PaymentStatus: "pending",
 	}
 	err := service.repository.PutOrder(ctx, &order)
 	if err != nil {
@@ -66,9 +68,14 @@ func (service orderService) PostOrder(ctx context.Context, accountID uint64, tot
 }
 
 func (service orderService) GetOrdersForAccount(ctx context.Context, accountID uint64) ([]*models.Order, error) {
+	_, _ = service.repository.CancelExpiredOrders(ctx, 30*time.Minute)
 	return service.repository.GetOrdersForAccount(ctx, accountID)
 }
 
 func (service orderService) UpdateOrderPaymentStatus(ctx context.Context, orderId uint64, paymnetStatus string) error {
 	return service.repository.UpdateOrderPaymentStatus(ctx, orderId, paymnetStatus)
+}
+
+func (service orderService) CancelExpiredOrders(ctx context.Context, olderThan time.Duration) (int64, error) {
+	return service.repository.CancelExpiredOrders(ctx, olderThan)
 }

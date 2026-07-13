@@ -58,6 +58,8 @@ class Recommender:
         Predict ratings for each candidate and return a list
         of (product_id, est_prediction), sorted descending by est_prediction.
         """
+        if self.trainset is None:
+            return candidates
         predictions = [self.model.predict(user_id, pid) for pid in candidates]
         sorted_predictions = sorted(predictions, key=lambda x: x.est, reverse=True)
         return sorted_predictions
@@ -74,6 +76,8 @@ class Recommender:
 
         sliced = sorted_predictions[skip : skip + take]
 
+        if self.trainset is None:
+            return sliced
         return [pred.iid for pred in sliced]
 
     def recommend_on_viewed_ids(self, viewed_ids: list[str], skip: int = 0, take: int = 5) -> list[str]:
@@ -88,6 +92,8 @@ class Recommender:
 
         sliced = sorted_predictions[skip : skip + take]
 
+        if self.trainset is None:
+            return sliced
         return [pred.iid for pred in sliced]
 
 

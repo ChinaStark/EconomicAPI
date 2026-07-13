@@ -49,6 +49,7 @@ type Order struct {
 	CreatedAt  time.Time         `json:"createdAt"`
 	TotalPrice float64           `json:"totalPrice"`
 	Products   []*OrderedProduct `json:"products"`
+	Status     string            `json:"status"`
 }
 
 type OrderInput struct {

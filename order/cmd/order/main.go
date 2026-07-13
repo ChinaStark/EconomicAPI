@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"log"
 	"time"
 
@@ -40,5 +41,20 @@ func main() {
 	defer repository.Close()
 	log.Println("Listening on port 8080...")
 	service := internal.NewOrderService(repository, producer)
+
+	// Background job: cancel expired pending orders every 30 seconds (backup sweep)
+	go func() {
+		ticker := time.NewTicker(30 * time.Second)
+		defer ticker.Stop()
+		for range ticker.C {
+			n, err := service.CancelExpiredOrders(context.Background(), 30*time.Minute)
+			if err != nil {
+				log.Printf("Error cancelling expired orders: %v\n", err)
+			} else if n > 0 {
+				log.Printf("Cancelled %d expired order(s)\n", n)
+			}
+		}
+	}()
+
 	log.Fatal(internal.ListenGRPC(service, config.AccountUrl, config.ProductUrl, 8080))
 }

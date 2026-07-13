@@ -20,6 +20,7 @@ type Order {
     createdAt: Time!
     totalPrice: Float!
     products: [OrderedProduct!]!
+    status: String!
 }
 
 type OrderedProduct {

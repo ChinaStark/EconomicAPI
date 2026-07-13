@@ -197,7 +197,7 @@ services:
       PRODUCT_SERVICE_URL: product:8080
       ORDER_SERVICE_URL: order:8080
       PAYMENT_SERVICE_URL: payment:8080
-      RECOMMENDER_SERVICE_URL: recommender:8080
+      RECOMMENDER_SERVICE_URL: recommender:50051
     restart: on-failure
 
 volumes:

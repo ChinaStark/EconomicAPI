@@ -35,7 +35,7 @@ func (resolver *mutationResolver) Register(ctx context.Context, in generated.Reg
 	if !ok {
 		return nil, errors.New("could not retrieve gin context")
 	}
-	ginContext.SetCookie("token", token, 3600, "/", "localhost", false, true)
+	ginContext.SetCookie("token", token, 3600, "/", "", false, true)
 
 	return &generated.AuthResponse{Token: token}, nil
 }
@@ -54,7 +54,7 @@ func (resolver *mutationResolver) Login(ctx context.Context, in generated.LoginI
 	if !ok {
 		return nil, errors.New("could not retrieve gin context")
 	}
-	ginContext.SetCookie("token", token, 3600, "/", "localhost", false, true)
+	ginContext.SetCookie("token", token, 3600, "/", "", false, true)
 
 	return &generated.AuthResponse{Token: token}, nil
 }
@@ -171,6 +171,7 @@ func (resolver *mutationResolver) CreateOrder(ctx context.Context, in generated.
 		CreatedAt:  postOrder.CreatedAt,
 		TotalPrice: postOrder.TotalPrice,
 		Products:   orderedProducts,
+		Status:     postOrder.PaymentStatus,
 	}, nil
 }
 

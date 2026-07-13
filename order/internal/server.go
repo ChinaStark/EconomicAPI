@@ -105,6 +105,7 @@ func (server *grpcServer) PostOrder(ctx context.Context, request *pb.PostOrderRe
 		Id:         uint64(postOrder.ID),
 		AccountId:  postOrder.AccountID,
 		TotalPrice: postOrder.TotalPrice,
+		Status:     postOrder.PaymentStatus,
 		Products:   []*pb.ProductInfo{},
 	}
 	orderProto.CreatedAt, _ = postOrder.CreatedAt.MarshalBinary()
@@ -155,6 +156,7 @@ func (server *grpcServer) GetOrdersForAccount(ctx context.Context, request *wrap
 			AccountId:  order.AccountID,
 			Id:         uint64(order.ID),
 			TotalPrice: order.TotalPrice,
+			Status:     order.PaymentStatus,
 			Products:   []*pb.ProductInfo{},
 		}
 		encodedOrder.CreatedAt, _ = order.CreatedAt.MarshalBinary()
